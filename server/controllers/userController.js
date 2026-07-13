@@ -1,0 +1,63 @@
+import userModel from "../models/userModel.js";
+import validator from "validator";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import { json } from "express";
+
+const createToken = (id) => {
+    return jwt.sign({ id }, process.env.JWT_SECRET)
+}
+
+{/* -----------------Route for User Login --------------- */ }
+const loginUser = async (req, res) => {
+
+}
+
+{/*----------------------Route for User Registration --------------- */ }
+const registerUser = async (req, res) => {
+    try {
+        const { name, email, password } = req.body;
+
+        // checking user already exists or not
+        const exists = await userModel.findOne({ email })
+        if (exists) {
+            return res.json({ success: false, message: "User alredy exists" })
+        }
+
+        // validating email format and password strength
+
+        if (!validator.isEmail(email)) {
+            return res.json({ succes: false, message: "Enter a valid email" })
+        }
+        if (password.length < 8) {
+            return res.json({ succes: false, message: "Please enter a strong password" })
+        }
+
+        // Hasinh user password
+        const salt = await bcrypt.genSalt(10)
+        const hashedPassword = await bcrypt.hash(password, salt)
+
+        const newUser = new userModel({
+            name,
+            email,
+            password: hashedPassword
+        })
+
+        const user = await newUser.save()
+        const token = createToken(user._id)
+        res.json({ succes: true, token })
+
+
+    } catch (error) {
+        console.log(error);
+        res.json({ success: false, message:error.message })
+
+    }
+}
+{/*-------------Route for Admin Login ------------- */ }
+const adminLogin = async (req, res) => {
+
+}
+
+
+export { loginUser, registerUser, adminLogin }
