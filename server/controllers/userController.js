@@ -11,6 +11,31 @@ const createToken = (id) => {
 {/* -----------------Route for User Login --------------- */ }
 const loginUser = async (req, res) => {
 
+    try {
+        const { email, password } = req.body;
+
+        const user = await userModel.findOne({ email });
+
+        if (!user) {
+            return res.json({ success: false, message: "User does not exist" })
+        }
+
+        const isMatch = await bcrypt.compare(password, user.password);
+
+        if (isMatch) {
+            const token = createToken(user._id)
+            res.json({ success: true, token })
+        }
+        else {
+            res.json({ success: false, message: 'Invalid password' })
+        }
+
+
+    } catch (error) {
+        console.log(error);
+        res.json({ success: false, message: error.message })
+    }
+
 }
 
 {/*----------------------Route for User Registration --------------- */ }
@@ -27,10 +52,10 @@ const registerUser = async (req, res) => {
         // validating email format and password strength
 
         if (!validator.isEmail(email)) {
-            return res.json({ succes: false, message: "Enter a valid email" })
+            return res.json({ success: false, message: "Enter a valid email" })
         }
         if (password.length < 8) {
-            return res.json({ succes: false, message: "Please enter a strong password" })
+            return res.json({ success: false, message: "Please enter a strong password" })
         }
 
         // Hasinh user password
@@ -45,12 +70,12 @@ const registerUser = async (req, res) => {
 
         const user = await newUser.save()
         const token = createToken(user._id)
-        res.json({ succes: true, token })
+        res.json({ success: true, token })
 
 
     } catch (error) {
         console.log(error);
-        res.json({ success: false, message:error.message })
+        res.json({ success: false, message: error.message })
 
     }
 }
