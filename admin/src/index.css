@@ -5,6 +5,13 @@
 *{
   font-family: Outfit;
 }
+
+select,input,textarea{
+  border: 1px solid black;
+  outline-color: #644E41;
+  border-radius: 4px;
+}
+
 .active{
   background-color: #644E41;
   color: white;
