@@ -122,10 +122,11 @@ const verifyStripe = async (req,res) => {
 }
 
 
-// placing order using razorpay
-const placeOrderRazorpay = async (req, res) => {
+// placing order using razorpay(Razorpay not available so didn't implement it)
 
-}
+// const placeOrderRazorpay = async (req, res) => {
+
+// }
 
 // All order data for admin panel
 const allOrders = async (req, res) => {

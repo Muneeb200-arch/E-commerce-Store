@@ -1,16 +1,61 @@
-# React + Vite
+# ThatGuySells
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern full-stack e-commerce web application built with the MERN stack. The project provides a seamless online shopping experience with user authentication, product browsing, cart management, secure payments, and an admin dashboard for managing the store.
+(No AI was used)
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+### Customer
+- Browse products
+- Search products
+- Filter by category
+- Product details page
+- Shopping cart
+- Responsive design
+- User authentication 
+- Order placement 
+- Online payments 
+- Order history 
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Admin
+- Admin Dashboard 
+- Add/Edit/Delete Products 
+- Manage Orders 
+- Manage Users 
 
-## Expanding the Oxlint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Tech Stack
+
+### Frontend
+- React
+- Vite
+- React Router DOM
+- CSS
+- Axios
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT Authentication
+- Bcrypt
+- Multer
+- Cloudinary
+- Stripe
+
+
+
+
+### Clone the repository
+
+```bash
+git clone https://github.com/Muneeb200-arch/thatguysells.git
+```
+
+## Author
+
+**Muneeb Ahmed**
+
+GitHub: https://github.com/Muneeb200-arch
